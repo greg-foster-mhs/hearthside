@@ -47,9 +47,15 @@ const ARRIVALS = {
   lie: 'stretched out by the fire',
 }
 
-function pick<T>(list: readonly T[]): T {
-  return list[Math.floor(Math.random() * list.length)]!
-}
+// Who comes in, in order: coat, pose and where on the rug they settle.
+const ARRIVAL_ORDER: { coat: string; pose: Husky['pose']; slot: number }[] = [
+  { coat: 'all-white', pose: 'lie', slot: 1 },
+  { coat: 'tricolor', pose: 'curl', slot: 0 },
+  { coat: 'black-and-white', pose: 'sit', slot: 3 },
+  { coat: 'red-and-white', pose: 'sit', slot: 2 },
+]
+
+const coatIndex = (name: string) => Math.max(0, COATS.findIndex(c => c.name === name))
 
 // Bring the dog count in line with the context fill (plus any called in by hand).
 async function sync($: EngineInterface, percent: number) {
@@ -64,16 +70,14 @@ async function sync($: EngineInterface, percent: number) {
     return
   }
 
-  const used = new Set(now.map(d => d.slot))
   const added: Husky[] = []
   for (let i = now.length; i < target; i++) {
-    const slot = [0, 1, 2, 3].find(s => !used.has(s)) ?? i
-    used.add(slot)
+    const next = ARRIVAL_ORDER[i % ARRIVAL_ORDER.length]!
     added.push({
       id: Date.now() + i,
-      coat: Math.floor(Math.random() * COATS.length),
-      pose: pick(['sit', 'curl', 'lie'] as const),
-      slot,
+      coat: coatIndex(next.coat),
+      pose: next.pose,
+      slot: next.slot,
       walkIn: i === target - 1,
     })
   }

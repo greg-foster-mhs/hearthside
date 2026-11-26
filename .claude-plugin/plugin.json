@@ -1,1 +1,1 @@
-{ "name": "hearthside", "version": "0.3.0", "description": "A cozy HD-2D pixel cabin backdrop: a couple by the fire, and huskies wander in as the context fills", "types": "./types/index.d.ts" }
+{ "name": "hearthside", "version": "0.3.1", "description": "A cozy HD-2D pixel cabin backdrop: a couple by the fire, and huskies wander in as the context fills", "types": "./types/index.d.ts" }
