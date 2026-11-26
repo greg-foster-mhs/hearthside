@@ -9,7 +9,7 @@
 // and spill across the whole window.
 
 import type { Husky } from '../types'
-import { DOG_CURL, DOG_LIE, DOG_SIT, DOG_WALK_A, DOG_WALK_B, MAN, WOMAN, recolor, render } from './sprites'
+import { COUPLE, DOG_CURL, DOG_LIE, DOG_SIT, DOG_WALK_A, DOG_WALK_B, recolor, render } from './sprites'
 import type { Art, CoatRamp } from './sprites'
 
 type Pal = Record<string, string>
@@ -325,31 +325,10 @@ function fireplace(): string {
   return s
 }
 
-function loveseatBack(): string {
-  return (
-    shadow(17, 84, 21, 2) +
-    R(0, 62, 34, 14, '#8c3b2e') + R(0, 62, 34, 1, '#b0553f') + R(1, 61, 32, 1, '#6b2a20') +
-    R(16, 64, 2, 10, '#6b2a20') +
-    R(0, 76, 34, 8, '#7a3226') + R(0, 76, 34, 1, '#a84d3a')
-  )
-}
-
-function loveseatFront(): string {
-  return (
-    R(-3, 68, 4, 16, '#7a3226') + R(-3, 68, 4, 1, '#a84d3a') + R(-3, 68, 1, 16, '#5e241b') +
-    R(33, 68, 4, 16, '#7a3226') + R(33, 68, 4, 1, '#c0603f') + R(36, 68, 1, 16, '#d0733f') +
-    R(-2, 84, 2, 2, '#3a2213') + R(34, 84, 2, 2, '#3a2213')
-  )
-}
-
-// The couple sit together on the rug, leaning back against the loveseat.
+// The couple on their loveseat, beside the hearth.
 function couple(): string {
-  const floor = 92
-  return (
-    shadow(16, floor - 0.5, 17, 1.8) +
-    gs(render(MAN), -1, floor - tall(MAN), K) +
-    gs(render(WOMAN), 15, floor - tall(WOMAN), K)
-  )
+  const floor = 86
+  return shadow(18, floor - 0.6, 19, 2) + gs(render(COUPLE), -1, floor - tall(COUPLE), K)
 }
 
 function bokeh(): string {
@@ -460,16 +439,16 @@ ${LAYOUT}
 
 const DEFS =
   `<pattern id="logs" width="37" height="12" patternUnits="userSpaceOnUse" y="68">` +
-  R(0, 0, 37, 12, '#7a4a2a') + R(0, 0, 37, 1, '#93603a') + R(0, 5, 37, 1, '#3e2414') +
-  R(0, 6, 37, 1, '#93603a') + R(0, 11, 37, 1, '#3e2414') + R(9, 2, 2, 1, '#5e361d') + R(27, 8, 2, 1, '#5e361d') +
+  R(0, 0, 37, 12, '#66402a') + R(0, 0, 37, 1, '#80532f') + R(0, 5, 37, 1, '#341e12') +
+  R(0, 6, 37, 1, '#80532f') + R(0, 11, 37, 1, '#341e12') + R(9, 2, 2, 1, '#4e2e1a') + R(27, 8, 2, 1, '#4e2e1a') +
   `</pattern>` +
   `<pattern id="planks" width="31" height="10" patternUnits="userSpaceOnUse" y="${FLOOR_Y}">` +
-  R(0, 0, 31, 10, '#5a3820') + R(0, 0, 31, 1, '#43291a') + R(0, 1, 31, 1, '#674129') + R(4, 1, 1, 4, '#43291a') +
-  R(0, 5, 31, 1, '#43291a') + R(0, 6, 31, 1, '#674129') + R(19, 6, 1, 4, '#43291a') +
+  R(0, 0, 31, 10, '#6a4128') + R(0, 0, 31, 1, '#47291a') + R(0, 1, 31, 1, '#7c4e31') + R(4, 1, 1, 4, '#47291a') +
+  R(0, 5, 31, 1, '#47291a') + R(0, 6, 31, 1, '#7c4e31') + R(19, 6, 1, 4, '#47291a') +
   `</pattern>` +
   `<pattern id="stone" width="8" height="10" patternUnits="userSpaceOnUse" x="42" y="2">` +
-  R(0, 0, 8, 10, '#6e6660') + R(0, 0, 7, 4, '#7c746c') + R(0, 0, 7, 1, '#948b82') +
-  R(4, 5, 7, 4, '#787069') + R(4, 5, 7, 1, '#948b82') + R(-4, 5, 7, 4, '#787069') + R(-4, 5, 7, 1, '#948b82') +
+  R(0, 0, 8, 10, '#4e4136') + R(0, 0, 7, 4, '#6e5f51') + R(0, 0, 7, 1, '#8c7b69') +
+  R(4, 5, 7, 4, '#665749') + R(4, 5, 7, 1, '#8c7b69') + R(-4, 5, 7, 4, '#665749') + R(-4, 5, 7, 1, '#8c7b69') +
   `</pattern>` +
   `<linearGradient id="floordepth" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0b0605" stop-opacity=".45"/><stop offset="1" stop-color="#0b0605" stop-opacity="0"/></linearGradient>` +
   `<radialGradient id="shade"><stop offset="0" stop-color="#0b0605" stop-opacity=".55"/><stop offset="1" stop-color="#0b0605" stop-opacity="0"/></radialGradient>` +
@@ -493,9 +472,7 @@ export function cabinSvg(dogs: Husky[]): string {
     fireplace() +
     rug() +
     `<ellipse cx="54" cy="80" rx="34" ry="9" fill="url(#pool)" class="add glow" shape-rendering="auto"/>` +
-    loveseatBack() +
     couple() +
-    loveseatFront() +
     dogSvg +
     `<rect x="-200" y="-100" width="400" height="260" fill="url(#warm)" class="add glow" shape-rendering="auto"/>` +
     bokeh()
