@@ -1,7 +1,7 @@
 export type Husky = {
   id: number
   coat: number
-  pose: 'sit' | 'curl'
+  pose: 'sit' | 'curl' | 'lie'
   slot: number
   walkIn: boolean
 }

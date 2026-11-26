@@ -44,6 +44,7 @@ const LOOK: ThemeSetArgs = {
 const ARRIVALS = {
   sit: 'sat down by the fire',
   curl: 'curled up by the fire',
+  lie: 'stretched out by the fire',
 }
 
 function pick<T>(list: readonly T[]): T {
@@ -71,7 +72,7 @@ async function sync($: EngineInterface, percent: number) {
     added.push({
       id: Date.now() + i,
       coat: Math.floor(Math.random() * COATS.length),
-      pose: pick(['sit', 'curl'] as const),
+      pose: pick(['sit', 'curl', 'lie'] as const),
       slot,
       walkIn: i === target - 1,
     })
